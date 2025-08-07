@@ -1,0 +1,23 @@
+import time
+
+def read_file_to_lst(fileName):
+   lst = []
+   try:
+      with open(fileName, "r") as file:
+         for line in file:
+            lst.append(line.strip())
+   except:
+      print("File not found !")
+   return lst
+
+def lyrics_writer(fileName):
+   space = " "
+   lyrics = read_file_to_lst(fileName)
+   for line in lyrics:
+      prev_words = ""
+      words = line.split()
+      for idx in range(len(words)):
+         print(f"{prev_words}{words[idx]}", end="\r")
+         prev_words += f"{words[idx]} "
+         time.sleep(0.5)
+      print(f"{space * len(prev_words)}", end="\r")
